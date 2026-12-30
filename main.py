@@ -3,7 +3,13 @@ from mcp.server.fastmcp import FastMCP
 from booking import CabBookingService
 from maps import calculate_trip
 
-mcp = FastMCP("cab-service")
+import os
+
+mcp = FastMCP(
+    "cab-service",
+    host="0.0.0.0",
+    port=int(os.environ.get("PORT", 8000))
+)
 
 cab_service = CabBookingService()
 
@@ -61,4 +67,4 @@ def get_driver_details(booking_id: str):
 
 
 if __name__ == "__main__":
-    mcp.run(transport="stdio")
+    mcp.run(transport="streamable-http")
